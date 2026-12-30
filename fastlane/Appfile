@@ -1,0 +1,3 @@
+# Values come from environment / CI secrets, never hard-coded here.
+app_identifier("com.ay.offlineflow") # TODO(AY): your bundle ID
+team_id(ENV["APPLE_TEAM_ID"])

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- TODO(AY): replace with your App Group after registering it in
+	     the Apple Developer portal / via fastlane. Must match
+	     OfflineFlowConfig.appGroupID in Sources/OfflineFlowCore. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.ay.offlineflow</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Offline Flow</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Offline Flow uses the microphone to transcribe your speech on this iPhone. Audio is never saved or sent anywhere.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Offline Flow uses Apple's on-device speech recognition to turn your voice into text. It works offline and sends nothing to a server.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.ay.offlineflow</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>offlineflow</string>
+			</array>
+		</dict>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<!-- Lets recording continue briefly after the keyboard opens
+		     this app and the user swipes back. Justification for
+		     review: user-initiated dictation only, with visible
+		     recording UI in the app. Remove if the handoff flow
+		     changes; do not keep it "just in case". -->
+		<string>audio</string>
+	</array>
+	<key>UILaunchStoryboardName</key>
+	<string></string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+</dict>
+</plist>

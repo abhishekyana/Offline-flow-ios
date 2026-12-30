@@ -1,0 +1,8 @@
+git_url(ENV["MATCH_GIT_URL"])
+storage_mode("git")
+type("appstore")
+app_identifier([
+  "com.ay.offlineflow",
+  "com.ay.offlineflow.keyboard",
+])
+team_id(ENV["APPLE_TEAM_ID"])
