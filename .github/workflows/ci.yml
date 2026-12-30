@@ -1,0 +1,37 @@
+name: CI (build + test, no signing)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode versions available
+        run: ls /Applications | grep -i xcode || true
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+          swift --version
+      - name: Core unit tests (cleanup rules, WER, store logic)
+        run: swift test
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build app + keyboard for simulator (unsigned)
+        run: |
+          xcodebuild build \
+            -project OfflineFlow.xcodeproj \
+            -scheme OfflineFlow \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build.log
+          ! grep -q "error:" build.log
