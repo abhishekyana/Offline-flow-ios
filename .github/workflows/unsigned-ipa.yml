@@ -1,0 +1,38 @@
+name: Unsigned IPA (free sideloading)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  unsigned-ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+      - name: Install XcodeGen and generate project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Archive unsigned
+        run: |
+          xcodebuild archive \
+            -project OfflineFlow.xcodeproj \
+            -scheme OfflineFlow \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/OfflineFlow.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+      - name: Package .ipa
+        run: |
+          mkdir -p build/Payload
+          cp -R build/OfflineFlow.xcarchive/Products/Applications/OfflineFlow.app build/Payload/
+          cd build && zip -qry OfflineFlow-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OfflineFlow-unsigned-ipa
+          path: build/OfflineFlow-unsigned.ipa
+          retention-days: 14
